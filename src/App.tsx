@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ReactReader } from "react-reader";
+import AudioReader from "./AudioReader";
 
 function App() {
   const [location, setLocation] = useState<string | number>(0);
@@ -18,8 +19,14 @@ function App() {
     reader.readAsArrayBuffer(file);
   };
 
+  // Dummy text for testing AudioReader
+  const sampleText =
+    "This is a test of the audio reader component. Soon this will read actual EPUB content.";
+
+
   return (
     <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+       <AudioReader text={sampleText} />
       <input type="file" accept=".epub" onChange={handleFileUpload} />
       <div style={{ flex: 1, position: "relative", width: "100vw" }}>
         {fileUrl && (
